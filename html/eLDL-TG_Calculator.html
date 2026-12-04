@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eLDL-TG Calculator | 估算低密度脂蛋白甘油三酯计算器</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --border: #dde3ed;
+      --text: #1a2332;
+      --muted: #5b6b7f;
+      --accent: #2563eb;
+      --accent-soft: #eff4ff;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header { margin-bottom: 24px; }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .unit-toggle {
+      display: flex;
+      gap: 0;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      width: fit-content;
+    }
+    .unit-toggle button {
+      padding: 9px 20px;
+      border: none;
+      background: transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .unit-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .unit-toggle button:not(.active):hover {
+      background: var(--accent-soft);
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 560px) {
+      .field-grid { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .field label .zh {
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .field .unit-tag {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-left: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fbfcfe;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -moz-appearance: textfield;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      background: #fff;
+    }
+    .field input.invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .field input::-webkit-outer-spin-button,
+    .field input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .field .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .computed-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed var(--border);
+    }
+    .computed-row:last-child { border-bottom: none; }
+    .computed-row .label { color: var(--muted); }
+    .computed-row .value { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .result-box {
+      background: var(--accent-soft);
+      border: 1px solid #c7d9fb;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-top: 18px;
+    }
+    .result-box .result-main {
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .result-box .result-alt {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .result-box .result-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .status-badge.low { background: #ecfdf5; color: #047857; }
+    .status-badge.high { background: var(--danger-bg); color: var(--danger); }
+    .status-badge.na { background: #f3f4f6; color: var(--muted); }
+    .alert {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-top: 14px;
+    }
+    .alert.show { display: block; }
+    .alert-warn {
+      background: var(--warning-bg);
+      border: 1px solid #fde68a;
+      color: var(--warning);
+    }
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+    }
+    .cite-block {
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .cite-block strong { color: var(--text); }
+    .cite-block .doi {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .cite-block .doi:hover { text-decoration: underline; }
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.9;
+      color: var(--text);
+      overflow-x: auto;
+    }
+    .formula-box .hl { color: var(--accent); font-weight: 600; }
+    .footnote {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>eLDL-TG Calculator <span style="font-weight:400;color:var(--muted);font-size:0.9rem;">| 估算低密度脂蛋白甘油三酯计算器</span></h1>
+    <p class="subtitle">Estimate LDL-triglyceride content from a standard lipid panel. · 通过标准血脂面板估算低密度脂蛋白甘油三酯含量。</p>
+  </header>
+
+  <!-- ====== INPUT CARD ====== -->
+  <div class="card">
+    <h2>Input / 输入</h2>
+
+    <div class="unit-toggle" role="group" aria-label="Unit system / 单位制">
+      <button type="button" id="btnUS" class="active" aria-pressed="true">US units (mg/dL) · 美制单位</button>
+      <button type="button" id="btnSI" aria-pressed="false">SI units (mmol/L) · 国际单位</button>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="inpTC">Total Cholesterol <span class="zh">总胆固醇</span> <span class="unit-tag" id="tagTC">(mg/dL)</span></label>
+        <input type="number" id="inpTC" step="any" min="0" inputmode="decimal" placeholder="e.g. 180" aria-describedby="hintTC">
+        <div class="hint" id="hintTC">Leave blank if unknown / 未知可留空</div>
+      </div>
+      <div class="field">
+        <label for="inpHDL">HDL-Cholesterol <span class="zh">高密度脂蛋白胆固醇</span> <span class="unit-tag" id="tagHDL">(mg/dL)</span></label>
+        <input type="number" id="inpHDL" step="any" min="0" inputmode="decimal" placeholder="e.g. 50" aria-describedby="hintHDL">
+        <div class="hint" id="hintHDL">Required / 必填</div>
+      </div>
+      <div class="field">
+        <label for="inpNonHDL">Non-HDL Cholesterol <span class="zh">非高密度脂蛋白胆固醇</span> <span class="unit-tag" id="tagNonHDL">(mg/dL)</span></label>
+        <input type="number" id="inpNonHDL" step="any" min="0" inputmode="decimal" placeholder="e.g. 130" aria-describedby="hintNonHDL">
+        <div class="hint" id="hintNonHDL">Auto-filled from TC − HDL if TC provided / 若已填 TC 则自动计算</div>
+      </div>
+      <div class="field">
+        <label for="inpTG">Triglycerides <span class="zh">甘油三酯</span> <span class="unit-tag" id="tagTG">(mg/dL)</span></label>
+        <input type="number" id="inpTG" step="any" min="0" inputmode="decimal" placeholder="e.g. 120" aria-describedby="hintTG">
+        <div class="hint" id="hintTG">Required / 必填</div>
+      </div>
+    </div>
+
+    <!-- computed non-HDL when derived from TC and HDL -->
+    <div class="computed-row" id="rowDerivedNonHDL" style="display:none;">
+      <span class="label">Derived Non-HDL-C · 推算非高密度脂蛋白胆固醇</span>
+      <span class="value" id="valDerivedNonHDL">—</span>
+    </div>
+
+    <div class="alert alert-warn" id="warnRange" role="alert"></div>
+    <div class="alert alert-error" id="errInput" role="alert"></div>
+  </div>
+
+  <!-- ====== RESULT CARD ====== -->
+  <div class="card" aria-live="polite">
+    <h2>Result / 结果</h2>
+    <div class="result-box" id="resultBox" style="display:none;">
+      <div class="result-label">Estimated LDL-TG (eLDL-TG) · 估算低密度脂蛋白甘油三酯</div>
+      <div class="result-main" id="resPrimary">—</div>
+      <div class="result-alt" id="resSecondary"></div>
+      <div class="status-badge na" id="statusBadge">—</div>
+    </div>
+    <p class="footnote" id="resultPlaceholder" style="margin-top:0;">Enter values to calculate. · 输入数值后自动计算。</p>
+  </div>
+
+  <!-- ====== HEALTH RISK INTERPRETATION (ADDED) ====== -->
+  <div class="card" id="riskCard" style="display:none;" aria-live="polite">
+    <h2>Health Risk Interpretation / 健康风险解读</h2>
+    <div id="riskContent"></div>
+  </div>
+
+  <!-- ====== FORMULA REFERENCE ====== -->
+  <div class="card">
+    <h2>Equation / 公式</h2>
+    <div class="formula-box">
+      eLDL-TG = <span class="hl">TG / 38.5</span> + <span class="hl">NonHDL-C / 5.75</span> + <span class="hl">(9.75 × TG) / NonHDL-C</span> + <span class="hl">244 / HDL-C</span> − <span class="hl">2.95</span>
+    </div>
+    <p class="footnote">
+      All input variables in <strong>mg/dL</strong>. The equation was developed using least-squares regression against the β-quantification (BQ) reference method (N = 40,202).<br>
+      所有输入变量均以 <strong>mg/dL</strong> 为单位。该方程通过最小二乘回归分析开发，以 β-定量法（BQ）为参考方法（N = 40,202）。
+    </p>
+  </div>
+
+  <!-- ====== CLINICAL NOTES ====== -->
+  <div class="card">
+    <h2>Clinical Notes / 临床说明</h2>
+    <div class="computed-row">
+      <span class="label">Risk-enhancer cut-point · 风险增强切点</span>
+      <span class="value">&gt; 44.6 mg/dL (0.50 mmol/L)</span>
+    </div>
+    <div class="computed-row">
+      <span class="label">Hazard ratio for ASCVD events · ASCVD 事件风险比</span>
+      <span class="value">1.32 (95% CI 1.29–1.36)</span>
+    </div>
+    <div class="computed-row">
+      <span class="label">Valid range · 有效范围</span>
+      <span class="value">TG &lt; 1,000 mg/dL (11.3 mmol/L); NonHDL-C &lt; 400 mg/dL (10.36 mmol/L)</span>
+    </div>
+    <p class="footnote">
+      The 80th-percentile cut-point (44.6 mg/dL; 0.50 mmol/L) identifies individuals at increased ASCVD risk (HR 1.32, 95% CI 1.29–1.36), independent of LDL-C and apoB.<br>
+      第 80 百分位切点（44.6 mg/dL；0.50 mmol/L）可识别 ASCVD 风险升高的个体（HR 1.32，95% CI 1.29–1.36），且独立于 LDL-C 和 apoB。
+    </p>
+  </div>
+
+  <!-- ====== CITATION ====== -->
+  <div class="cite-block">
+    <strong>Reference / 参考文献</strong><br>
+    Wolska A, Sampson M, Zubirán R, Meeusen JW. An equation for estimating low-density lipoprotein-triglyceride content and its use for cardiovascular disease risk stratification. <em>Front Cardiovasc Med.</em> 2024;11:1452869. Published 2024 Oct 25. doi:10.3389/fcvm.2024.1452869<br>
+    <a class="doi" href="https://doi.org/10.3389/fcvm.2024.1452869" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fcvm.2024.1452869</a><br>
+    <span style="font-size:0.8rem;display:inline-block;margin-top:6px;">PMCID: PMC11543484 · PMID: 39539963</span>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- DOM refs ---------- */
+  var btnUS       = document.getElementById('btnUS');
+  var btnSI       = document.getElementById('btnSI');
+  var inpTC       = document.getElementById('inpTC');
+  var inpHDL      = document.getElementById('inpHDL');
+  var inpNonHDL   = document.getElementById('inpNonHDL');
+  var inpTG       = document.getElementById('inpTG');
+  var tagTC       = document.getElementById('tagTC');
+  var tagHDL      = document.getElementById('tagHDL');
+  var tagNonHDL   = document.getElementById('tagNonHDL');
+  var tagTG       = document.getElementById('tagTG');
+  var rowDerived  = document.getElementById('rowDerivedNonHDL');
+  var valDerived  = document.getElementById('valDerivedNonHDL');
+  var warnRange   = document.getElementById('warnRange');
+  var errInput    = document.getElementById('errInput');
+  var resultBox   = document.getElementById('resultBox');
+  var resPrimary  = document.getElementById('resPrimary');
+  var resSecondary= document.getElementById('resSecondary');
+  var statusBadge = document.getElementById('statusBadge');
+  var placeholder = document.getElementById('resultPlaceholder');
+
+  /* ---------- State ---------- */
+  var unit = 'US'; /* 'US' or 'SI' */
+
+  /* ---------- Conversion factors ---------- */
+  var FACTOR_TG   = 88.57;   /* mg/dL → mmol/L: divide by 88.57 */
+  var FACTOR_CHOL = 38.67;   /* mg/dL → mmol/L: divide by 38.67 */
+  var FACTOR_eLDLTG = 88.57; /* same as TG (it is a triglyceride measure) */
+
+  var CUT_MG = 44.6;
+  var CUT_SI = CUT_MG / FACTOR_eLDLTG; /* ≈ 0.5035 mmol/L */
+
+  var MAX_TG_MG   = 1000;
+  var MAX_NONHDL_MG = 400;
+
+  /* ---------- Helpers ---------- */
+  function num(el) {
+    var v = el.value.trim();
+    if (v === '') return NaN;
+    var n = Number(v);
+    return isFinite(n) && n >= 0 ? n : NaN;
+  }
+
+  function fmt(n, decimals) {
+    if (!isFinite(n)) return '—';
+    return n.toFixed(decimals);
+  }
+
+  function showAlert(el, msg) {
+    el.textContent = msg;
+    el.classList.add('show');
+  }
+  function hideAlert(el) {
+    el.textContent = '';
+    el.classList.remove('show');
+  }
+
+  /* ---------- Unit toggle ---------- */
+  function setUnit(newUnit) {
+    if (newUnit === unit) return;
+    unit = newUnit;
+    var isUS = unit === 'US';
+
+    btnUS.classList.toggle('active', isUS);
+    btnSI.classList.toggle('active', !isUS);
+    btnUS.setAttribute('aria-pressed', String(isUS));
+    btnSI.setAttribute('aria-pressed', String(!isUS));
+
+    var u = isUS ? 'mg/dL' : 'mmol/L';
+    tagTC.textContent     = '(' + u + ')';
+    tagHDL.textContent    = '(' + u + ')';
+    tagNonHDL.textContent = '(' + u + ')';
+    tagTG.textContent     = '(' + u + ')';
+
+    /* Clear values on switch to avoid unit mismatch */
+    inpTC.value = '';
+    inpHDL.value = '';
+    inpNonHDL.value = '';
+    inpTG.value = '';
+
+    [inpTC, inpHDL, inpNonHDL, inpTG].forEach(function (el) {
+      el.classList.remove('invalid');
+    });
+    hideAlert(warnRange);
+    hideAlert(errInput);
+    rowDerived.style.display = 'none';
+    resultBox.style.display = 'none';
+    placeholder.style.display = 'block';
+    placeholder.textContent = 'Enter values to calculate. · 输入数值后自动计算。';
+  }
+
+  btnUS.addEventListener('click', function () { setUnit('US'); });
+  btnSI.addEventListener('click', function () { setUnit('SI'); });
+
+  /* ---------- Derive Non-HDL-C from TC and HDL when TC is present ---------- */
+  function updateDerivedNonHDL() {
+    var tc  = num(inpTC);
+    var hdl = num(inpHDL);
+    if (isFinite(tc) && isFinite(hdl) && inpTC.value.trim() !== '' && inpHDL.value.trim() !== '') {
+      var nonHdl = tc - hdl;
+      if (nonHdl >= 0) {
+        inpNonHDL.value = nonHdl.toFixed(2).replace(/\.?0+$/, '');
+        rowDerived.style.display = 'flex';
+        var u = unit === 'US' ? 'mg/dL' : 'mmol/L';
+        valDerived.textContent = inpNonHDL.value + ' ' + u;
+      } else {
+        rowDerived.style.display = 'none';
+        inpNonHDL.value = '';
+      }
+    } else {
+      rowDerived.style.display = 'none';
+      /* do NOT clear manually entered Non-HDL-C */
+    }
+  }
+
+  /* ---------- Core calculation ---------- */
+  function calculate() {
+    hideAlert(warnRange);
+    hideAlert(errInput);
+
+    /* reset invalid marks */
+    [inpTC, inpHDL, inpNonHDL, inpTG].forEach(function (el) {
+      el.classList.remove('invalid');
+    });
+
+    var tgRaw   = num(inpTG);
+    var hdlRaw  = num(inpHDL);
+    var nonHdlRaw = num(inpNonHDL);
+
+    var hasTG   = inpTG.value.trim()   !== '' && isFinite(tgRaw);
+    var hasHDL  = inpHDL.value.trim()  !== '' && isFinite(hdlRaw);
+    var hasNon  = inpNonHDL.value.trim() !== '' && isFinite(nonHdlRaw);
+
+    /* Mark invalid number formats */
+    if (inpTG.value.trim() !== '' && !isFinite(tgRaw))  inpTG.classList.add('invalid');
+    if (inpHDL.value.trim() !== '' && !isFinite(hdlRaw)) inpHDL.classList.add('invalid');
+    if (inpNonHDL.value.trim() !== '' && !isFinite(nonHdlRaw)) inpNonHDL.classList.add('invalid');
+
+    if (!hasTG || !hasHDL || !hasNon) {
+      resultBox.style.display = 'none';
+      placeholder.style.display = 'block';
+      placeholder.textContent = 'Enter TG, HDL-C, and Non-HDL-C to calculate. · 输入甘油三酯、高密度脂蛋白胆固醇和非高密度脂蛋白胆固醇后自动计算。';
+      return;
+    }
+
+    if (hdlRaw <= 0 || nonHdlRaw <= 0) {
+      resultBox.style.display = 'none';
+      placeholder.style.display = 'block';
+      placeholder.textContent = 'HDL-C and Non-HDL-C must be greater than zero. · 高密度脂蛋白胆固醇和非高密度脂蛋白胆固醇必须大于零。';
+      return;
+    }
+
+    /* --- Convert to mg/dL for the equation --- */
+    var tgMg, hdlMg, nonHdlMg;
+    if (unit === 'US') {
+      tgMg     = tgRaw;
+      hdlMg    = hdlRaw;
+      nonHdlMg = nonHdlRaw;
+    } else {
+      tgMg     = tgRaw * FACTOR_TG;
+      hdlMg    = hdlRaw * FACTOR_CHOL;
+      nonHdlMg = nonHdlRaw * FACTOR_CHOL;
+    }
+
+    /* --- Range warnings (mg/dL) --- */
+    var warnings = [];
+    if (tgMg >= MAX_TG_MG) {
+      warnings.push('TG ≥ 1,000 mg/dL (11.3 mmol/L) — equation not validated beyond this range. · 甘油三酯 ≥ 1,000 mg/dL (11.3 mmol/L) — 方程未在此范围外验证。');
+      inpTG.classList.add('invalid');
+    }
+    if (nonHdlMg >= MAX_NONHDL_MG) {
+      warnings.push('Non-HDL-C ≥ 400 mg/dL (10.36 mmol/L) — equation not validated beyond this range. · 非高密度脂蛋白胆固醇 ≥ 400 mg/dL (10.36 mmol/L) — 方程未在此范围外验证。');
+      inpNonHDL.classList.add('invalid');
+    }
+    if (warnings.length) {
+      showAlert(warnRange, warnings.join(' '));
+    }
+
+    /* --- eLDL-TG equation (mg/dL) --- */
+    var eLDLTG_mg = (tgMg / 38.5)
+                  + (nonHdlMg / 5.75)
+                  + ((9.75 * tgMg) / nonHdlMg)
+                  + (244 / hdlMg)
+                  - 2.95;
+
+    if (!isFinite(eLDLTG_mg) || eLDLTG_mg < 0) {
+      resultBox.style.display = 'none';
+      placeholder.style.display = 'block';
+      placeholder.textContent = 'Unable to compute a valid result. Check inputs. · 无法计算有效结果，请检查输入。';
+      return;
+    }
+
+    /* --- Present result in both unit systems --- */
+    var eLDLTG_SI = eLDLTG_mg / FACTOR_eLDLTG;
+
+    var primary, secondary;
+    if (unit === 'US') {
+      primary   = fmt(eLDLTG_mg, 1) + ' mg/dL';
+      secondary = '≈ ' + fmt(eLDLTG_SI, 2) + ' mmol/L';
+    } else {
+      primary   = fmt(eLDLTG_SI, 2) + ' mmol/L';
+      secondary = '≈ ' + fmt(eLDLTG_mg, 1) + ' mg/dL';
+    }
+
+    resPrimary.textContent   = primary;
+    resSecondary.textContent = secondary;
+
+    /* --- Risk status --- */
+    var isHigh, statusText;
+    if (unit === 'US') {
+      isHigh = eLDLTG_mg > CUT_MG;
+    } else {
+      isHigh = eLDLTG_SI > CUT_SI;
+    }
+    if (isHigh) {
+      statusText = 'Above risk-enhancer cut-point · 高于风险增强切点';
+      statusBadge.className = 'status-badge high';
+    } else {
+      statusText = 'At or below cut-point · 等于或低于切点';
+      statusBadge.className = 'status-badge low';
+    }
+    statusBadge.textContent = statusText;
+
+    placeholder.style.display = 'none';
+    resultBox.style.display = 'block';
+  }
+
+  /* ---------- Wire up input listeners (real-time) ---------- */
+  function onInput() {
+    updateDerivedNonHDL();
+    calculate();
+  }
+
+  inpTC.addEventListener('input', onInput);
+  inpHDL.addEventListener('input', onInput);
+  inpNonHDL.addEventListener('input', onInput);
+  inpTG.addEventListener('input', onInput);
+
+  /* block non-numeric characters except digits, dot, and minus sign */
+  [inpTC, inpHDL, inpNonHDL, inpTG].forEach(function (el) {
+    el.addEventListener('keydown', function (e) {
+      var allowed = ['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight',
+                     'ArrowUp', 'ArrowDown', 'Home', 'End', 'Enter'];
+      if (allowed.indexOf(e.key) !== -1) return;
+      if (e.ctrlKey || e.metaKey) return;
+      if (e.key === '.' || e.key === '-') return;
+      if (!/^\d$/.test(e.key)) {
+        e.preventDefault();
+      }
+    });
+  });
+
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- ADDED: STYLES FOR HEALTH RISK INTERPRETATION                 -->
+<!-- (purely additive — nothing above was modified)               -->
+<!-- ============================================================ -->
+<style id="riskStyles">
+  .risk-block {
+    padding: 16px 18px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+  .risk-high {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+  }
+  .risk-low {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+  }
+  .risk-headline {
+    font-weight: 700;
+    font-size: 1.02rem;
+    margin-bottom: 10px;
+  }
+  .risk-high .risk-headline { color: #b91c1c; }
+  .risk-low  .risk-headline { color: #047857; }
+  .risk-block p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+  .risk-block p:last-of-type { margin-bottom: 0; }
+  .risk-ref {
+    font-size: 0.82rem;
+    color: #5b6b7f;
+    background: rgba(255,255,255,0.55);
+    border-top: 1px dashed #dde3ed;
+    padding-top: 10px;
+    margin-top: 12px;
+    line-height: 1.65;
+  }
+  .risk-disclaimer {
+    font-size: 0.8rem;
+    color: #5b6b7f;
+    font-style: italic;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #dde3ed;
+    line-height: 1.6;
+  }
+</style>
+
+<!-- ============================================================ -->
+<!-- ADDED: HEALTH RISK INTERPRETATION SCRIPT                     -->
+<!-- Reads the already-computed result from the DOM and explains  -->
+<!-- the health risk in EN + 中文, referencing the article's      -->
+<!-- cut-point (44.6 mg/dL / 0.50 mmol/L) and HR 1.32.            -->
+<!-- Security: innerHTML is used ONLY with static string literals -->
+<!-- — no user input is ever interpolated, so there is no XSS.    -->
+<!-- ============================================================ -->
+<script id="riskScript">
+(function () {
+  'use strict';
+
+  var resultBox   = document.getElementById('resultBox');
+  var resPrimary  = document.getElementById('resPrimary');
+  var riskCard    = document.getElementById('riskCard');
+  var riskContent = document.getElementById('riskContent');
+  var btnUS       = document.getElementById('btnUS');
+  var btnSI       = document.getElementById('btnSI');
+  var inputs      = [
+    document.getElementById('inpTC'),
+    document.getElementById('inpHDL'),
+    document.getElementById('inpNonHDL'),
+    document.getElementById('inpTG')
+  ];
+
+  var CUT_MG = 44.6;
+  var CUT_SI = 44.6 / 88.57; /* ≈ 0.5035 mmol/L */
+
+  /* Parse the primary result string, e.g. "52.3 mg/dL" or "0.59 mmol/L" */
+  function parseResult() {
+    if (resultBox.style.display !== 'block') return null;
+    var txt = (resPrimary.textContent || '').trim();
+    var m = txt.match(/(\d+(?:\.\d+)?)\s*(mg\/dL|mmol\/L)/i);
+    if (!m) return null;
+    return { value: parseFloat(m[1]), unit: m[2].toLowerCase() };
+  }
+
+  /* Static markup (no dynamic data) for the HIGH-risk explanation. */
+  var HIGH_HTML =
+    '<div class="risk-block risk-high">' +
+      '<div class="risk-headline">⚠️ Above risk-enhancer cut-point · 高于风险增强切点</div>' +
+      '<p><strong>English:</strong> Your estimated LDL-TG is above the 80th-percentile ' +
+        'risk-enhancer cut-point of <strong>44.6 mg/dL (0.50 mmol/L)</strong>. ' +
+        'In the referenced study of 40,202 participants, individuals above this threshold had a ' +
+        '<strong>32% higher hazard of ASCVD events</strong> (HR 1.32, 95% CI 1.29–1.36) ' +
+        'compared with those below, and this association was independent of LDL-C and apoB. ' +
+        'Elevated LDL-TG reflects triglyceride enrichment of LDL particles — a marker of ' +
+        'atherogenic dyslipidemia that may contribute to residual cardiovascular risk even ' +
+        'when LDL-C is at target. Consider discussing this result with your healthcare provider ' +
+        'as part of a comprehensive cardiovascular risk assessment.</p>' +
+      '<p><strong>中文：</strong>您估算的 LDL-TG 高于第 80 百分位风险增强切点 ' +
+        '<strong>44.6 mg/dL（0.50 mmol/L）</strong>。在纳入 40,202 名参与者的参考文献中，' +
+        '高于此阈值者与低于此阈值者相比，<strong>ASCVD 事件的危险比高 32%</strong>' +
+        '（HR 1.32，95% CI 1.29–1.36），且该关联独立于 LDL-C 和 apoB。' +
+        'LDL-TG 升高反映 LDL 颗粒的甘油三酯富集——这是致动脉粥样硬化性血脂异常的标志物，' +
+        '即使在 LDL-C 达标时也可能导致残余心血管风险。建议将此结果与您的医疗保健提供者讨论，' +
+        '作为综合心血管风险评估的一部分。</p>' +
+      '<div class="risk-ref"><strong>Reference comparison · 参考对比：</strong> ' +
+        'Cut-point 44.6 mg/dL (0.50 mmol/L) = 80th percentile; ' +
+        'HR 1.32 (95% CI 1.29–1.36) for ASCVD events; independent of LDL-C and apoB. ' +
+        '· 切点 44.6 mg/dL（0.50 mmol/L）= 第 80 百分位；' +
+        'ASCVD 事件 HR 1.32（95% CI 1.29–1.36）；独立于 LDL-C 和 apoB。</div>' +
+      '<div class="risk-disclaimer">This calculator is for informational and educational purposes ' +
+        'only and does not constitute medical advice. · 本计算器仅供信息与教育用途，不构成医疗建议。</div>' +
+    '</div>';
+
+  /* Static markup (no dynamic data) for the LOW-risk explanation. */
+  var LOW_HTML =
+    '<div class="risk-block risk-low">' +
+      '<div class="risk-headline">✓ At or below cut-point · 等于或低于切点</div>' +
+      '<p><strong>English:</strong> Your estimated LDL-TG is at or below the 80th-percentile ' +
+        'risk-enhancer cut-point of <strong>44.6 mg/dL (0.50 mmol/L)</strong>. ' +
+        'In the referenced study of 40,202 participants, individuals below this threshold had ' +
+        'lower ASCVD event rates. This is a favorable finding, but it should be interpreted ' +
+        'alongside other cardiovascular risk factors (LDL-C, apoB, blood pressure, diabetes, ' +
+        'smoking, family history, etc.). Continue routine preventive care and discuss any ' +
+        'concerns with your healthcare provider.</p>' +
+      '<p><strong>中文：</strong>您估算的 LDL-TG 等于或低于第 80 百分位风险增强切点 ' +
+        '<strong>44.6 mg/dL（0.50 mmol/L）</strong>。在纳入 40,202 名参与者的参考文献中，' +
+        '低于此阈值的个体 ASCVD 事件发生率较低。这是一个有利的发现，但应结合其他心血管危险因素' +
+        '（LDL-C、apoB、血压、糖尿病、吸烟、家族史等）进行解读。请继续常规预防保健，' +
+        '并与您的医疗保健提供者讨论任何疑虑。</p>' +
+      '<div class="risk-ref"><strong>Reference comparison · 参考对比：</strong> ' +
+        'Cut-point 44.6 mg/dL (0.50 mmol/L) = 80th percentile; in the study cohort, ' +
+        'individuals below this threshold had lower ASCVD event rates. ' +
+        '· 切点 44.6 mg/dL（0.50 mmol/L）= 第 80 百分位；' +
+        '在该研究队列中，低于此阈值的个体 ASCVD 事件发生率较低。</div>' +
+      '<div class="risk-disclaimer">This calculator is for informational and educational purposes ' +
+        'only and does not constitute medical advice. · 本计算器仅供信息与教育用途，不构成医疗建议。</div>' +
+    '</div>';
+
+  function updateRisk() {
+    var r = parseResult();
+    if (!r) {
+      riskCard.style.display = 'none';
+      riskContent.textContent = '';
+      return;
+    }
+    var isHigh = (r.unit === 'mg/dl') ? (r.value > CUT_MG) : (r.value > CUT_SI);
+    /* innerHTML below uses ONLY static literals — safe from XSS. */
+    riskContent.innerHTML = isHigh ? HIGH_HTML : LOW_HTML;
+    riskCard.style.display = 'block';
+  }
+
+  /* Fire after the original 'input' handler has updated the result DOM. */
+  inputs.forEach(function (el) {
+    el.addEventListener('input', updateRisk);
+  });
+
+  /* Also react to unit switches (which clear the result). */
+  btnUS.addEventListener('click', updateRisk);
+  btnSI.addEventListener('click', updateRisk);
+
+})();
+</script>
+</body>
+</html>
