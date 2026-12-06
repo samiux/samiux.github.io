@@ -60,6 +60,10 @@
 
 [![Watch the video](https://img.youtube.com/vi/H4BOHWcj6h8/0.jpg)](https://www.youtube.com/watch?v=H4BOHWcj6h8)       
 
+![Inflammation](/images/health/2026/inflammation_diseases.png "Inflammation")      
+
+![Clinical Care](/images/health/2026/clinical_care.png "Clinical Care")      
+
 ## 无奈
 
 近代的成就是科技进步，医疗进步，食物来源充足，生活条件改善，人口的死亡率下降。但是大部份的人群都是失能地、百病缠身地长寿，社会和个人的医疗负担越来越重。
