@@ -469,7 +469,7 @@ __关注肠道健康、口腔卫生、胰岛素抵抗、慢性炎症、营养摄
 
 ![Optimal Blood Biomarker Ranges](/images/health/2026/optimal_blood_biomarker_ranges.png "Optimal Blood Biomarker Ranges")        
 
-另外，GGT 偏高则显示脂肪酸被氧化的程度相对地偏高。[40]
+另外，GGT 偏高则显示脂肪酸被氧化的程度相对地偏高。[40][42]
 
 ![Ketosis vs Chronic Diseases of Ageing](/images/health/2026/ketosis_vs_chronic_diseases.png "Ketosis vs Chronic Diseases of Ageing")        
 
@@ -694,5 +694,6 @@ Samiux
 - [39] [The ‘Healthy’ Diet Says 270g of Carbs a Day. So We Tested It (YouTube) - Dr Isabella Cooper](https://www.youtube.com/watch?v=huUB-6pXyEo)      
 - [40] [Dr Isabella Cooper - Keto Endocrine Metabolic Oncology (KEMO) Therapy for Cancer (YouTube)](https://www.youtube.com/watch?v=TSVUnS8zrZA)      
 - [41] [NADIR ALI - SAD STATINS …our body MUST HAVE LDL: For sex hormones; heart; energy (YouTube)](https://www.youtube.com/watch?v=OIDulIc40IM)     
+- [42] [Ketosis Suppression and Ageing (KetoSAge): The Effects of Suppressing Ketosis in Long Term Keto-Adapted Non-Athletic Females](https://www.mdpi.com/1422-0067/24/21/15621)      
 
 |[Home](/README.md)|[Projects](/projects.md)|[Articles](/articles.md)|[Apophthegm](/apophthegm.md)|[About](/about.md)|
