@@ -633,6 +633,7 @@ Samiux
 - [Decoding Insulin Resistance (YouTube) - Medical Inspire 醫・思維](https://www.youtube.com/watch?v=_O7iapU1c-E)         
 - [Insulin Expert - Dr Unwin : Rice, Bread & Potatoes Spike Blood Sugar Without You Knowing (YouTube) - The Primal Podcast](https://www.youtube.com/watch?v=gggzpmGC61U)       
 - [Dr. Donald Layman on Optimizing Protein to stimulate Muscle Growth (YouTube)](https://www.youtube.com/watch?v=7TORafJEOwQ)     
+- [174: Can Muscle-Building Amino Acids Cause Diabetes? (YouTube) - Dr. Ben Bikman](https://www.youtube.com/watch?v=QAl3cjvhdMM)      
 - [Cholesterol Code - Reverse Engineering the Mystery](https://cholesterolcode.com)       
 - [The Feldman Protocol (YouTube)](https://www.youtube.com/@FeldmanProtocol)      
 - [The Feldman Protocol Newsletter](https://feldmanprotocol.substack.com/)        
