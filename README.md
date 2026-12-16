@@ -305,7 +305,7 @@ CIMT 检查，若果发现颈动脉有钙化的话，这样的斑块是比较稳
 
 ## 糖化血红蛋白 (HbA1c)
 
-普遍人群 (低脂饮食) 的红血球寿命大概在 80-90 天左右，而糖尿病患者或前期患者的红血球寿命或会少于 80 天，但无糖低碳、高脂低碳、生酮、纯肉饮食人群的红血球寿命会超过 80-90 天，亦有些人更达 145 天之久。[8][9]
+普遍人群 (低脂饮食) 的红血球寿命大概在 80-90 天左右，而糖尿病患者或前期患者的红血球寿命或会少于 80 天，但无糖低碳、高脂低碳、生酮、纯肉饮食人群的红血球寿命会超过 80-90 天，亦有些人更达 145 天之久。[8][9][43]
 
 当红血球寿命长了，那在其依附的葡萄糖就会多了，即被糖化的机会多了，其 HbA1c 的值就会比主流医学的标准要高，所以有些不了解的医生或人群就会误会为糖尿病前期或糖尿病。
 
@@ -700,5 +700,6 @@ Samiux
 - [40] [Dr Isabella Cooper - Keto Endocrine Metabolic Oncology (KEMO) Therapy for Cancer (YouTube)](https://www.youtube.com/watch?v=TSVUnS8zrZA)      
 - [41] [NADIR ALI - SAD STATINS …our body MUST HAVE LDL: For sex hormones; heart; energy (YouTube)](https://www.youtube.com/watch?v=OIDulIc40IM)     
 - [42] [Ketosis Suppression and Ageing (KetoSAge): The Effects of Suppressing Ketosis in Long Term Keto-Adapted Non-Athletic Females](https://www.mdpi.com/1422-0067/24/21/15621)      
+- [43] [PAUL MASON - LONG LIFE RED BLOOD CELLS…carnivores may have higher HbA1c due to HEALTHY, STURDY RBC (YouTube)](https://www.youtube.com/watch?v=7JB0QQG7I8c)        
 
 |[Home](/README.md)|[Projects](/projects.md)|[Articles](/articles.md)|[Apophthegm](/apophthegm.md)|[About](/about.md)|
