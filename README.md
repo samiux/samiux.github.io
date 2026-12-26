@@ -477,7 +477,7 @@ __关注肠道健康、口腔卫生、胰岛素抵抗、慢性炎症、营养摄
 
 ![Ketosis vs Chronic Diseases of Ageing](/images/health/2026/ketosis_vs_chronic_diseases.png "Ketosis vs Chronic Diseases of Ageing")        
 
-## Euketonemia 正常酮血症/良性酮血症 (营养性生酮)
+## Euketonemia 正常酮血症/良性酮血症 (营养性生酮) [44]
 
 Euketonemia 是当胰岛素的水平保持在较低的一段时间时，肝脏便会自然地产生酮体，其最基本的指标是胰岛素水平下降或保持低水平。通常是指血酮在 0.5mmol/L 至 3.0mmol/L 之间，除了治疗原因之外，血酮水平是没有必要追求更高数值的。另外，一般来说，女性的酮体水平会比男性的为高，并且会比男性更容易产生酮体。
 
@@ -490,6 +490,8 @@ Euketonemia 是当胰岛素的水平保持在较低的一段时间时，肝脏�
 一般而言，不建议饮用奶类，尤其是癌症患者和成年人。发酵食品，例如韩国泡菜、日本纳豆之类，也不建议食用。蔬菜 (纤维，不论水溶性与否) 会防碍胃酸的产生、防碍若干维生素和矿物质的吸收、防碍胆汗的产生、防碍脂肪的消化等等；而非水溶性纤维有可能会引致大肠癌形成。
 
 人体是没有必需或必须的碳水化合物及纤维的。
+
+虽然高植物性饮食亦可以生酮，但这并非是对身体健康最理想的饮食习惯，正如坊间标榜的生酮食品一样，例如杏仁粉等。
 
 GKI (血糖血酮指数) 为主要参考价值，每天进行四次检测：晨起、午餐前、晚餐前、睡前；每次相距四小时左右，通常晚餐前的血酮数值会比较高一些。另外，运动后的血酮数值亦有可能比较低一些。酮体除了可以作为燃料外，还有很多其他的功用，例如抗氧化作用。
 
@@ -718,5 +720,6 @@ Samiux
 - [41] [NADIR ALI - SAD STATINS …our body MUST HAVE LDL: For sex hormones; heart; energy (YouTube)](https://www.youtube.com/watch?v=OIDulIc40IM)     
 - [42] [Ketosis Suppression and Ageing (KetoSAge): The Effects of Suppressing Ketosis in Long Term Keto-Adapted Non-Athletic Females](https://www.mdpi.com/1422-0067/24/21/15621)      
 - [43] [PAUL MASON - LONG LIFE RED BLOOD CELLS…carnivores may have higher HbA1c due to HEALTHY, STURDY RBC (YouTube)](https://www.youtube.com/watch?v=7JB0QQG7I8c)        
+- [44] [Scientist Reveals What REALLY Happens to Your Body After Years in Ketosis (YouTube) -- Dr. Isabella Cooper](https://www.youtube.com/watch?v=fhGgzNJt-5w)       
 
 |[Home](/README.md)|[Projects](/projects.md)|[Articles](/articles.md)|[Apophthegm](/apophthegm.md)|[About](/about.md)|
