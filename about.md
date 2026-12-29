@@ -32,7 +32,9 @@ Active projects for CyberSecurity :
 
 Active projects for Linux :
 
-- [USB/IP Bridge](https://github.com/samiux/usbip_bridge)      
+- [USB/IP Bridge - USB Devices Network Sharing](https://github.com/samiux/usbip_bridge)      
+- [Net Guard - Malicious Network Connections Terminator](https://github.com/samiux/net-guard)       
+- [Lychee - ClamAV On-Access Anti-Virus Scanning](https://github.com/samiux/lychee)       
 
 Active projects but NOT related to CyberSecurity :
 
